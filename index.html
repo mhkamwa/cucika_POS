@@ -114,7 +114,7 @@
       padding: 11px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 16px; /* Elak auto-zoom pada Safari iOS */
+      font-size: 16px;
       color: var(--text);
       background-color: #fff;
       transition: border-color 0.2s;
@@ -137,7 +137,6 @@
       padding-right: 36px;
     }
 
-    /* Muat Naik Gambar Parcel */
     .upload-box {
       border: 2px dashed #cbd5e1;
       border-radius: 10px;
@@ -200,7 +199,6 @@
       font-weight: 600;
     }
 
-    /* Kotak Ringkasan Harga */
     .summary-box {
       background: #f1f5f9;
       border-radius: 10px;
@@ -255,7 +253,6 @@
       cursor: not-allowed;
     }
 
-    /* Paparan Berjaya (Receipt View) */
     #successScreen {
       display: none;
       text-align: center;
@@ -330,7 +327,6 @@
   </div>
 
   <div class="card">
-    <!-- BORANG TEMPAHAN -->
     <form id="laundryForm">
       <div class="section-title">1. Maklumat Pelanggan & Lokasi</div>
       
@@ -407,7 +403,6 @@
         <textarea id="nota" name="nota" rows="2" placeholder="Contoh: Beg diletakkan di rak kasut luar pintu / Asingkan baju putih"></textarea>
       </div>
 
-      <!-- ANGGARAN HARGA -->
       <div class="summary-box">
         <div class="summary-row">
           <span>Jenis Servis:</span>
@@ -427,7 +422,6 @@
       <button type="submit" id="submitBtn" class="btn-submit">Hantar Tempahan Dobi</button>
     </form>
 
-    <!-- SKRIN PENGESAHAN SELEPAS HANTAR -->
     <div id="successScreen">
       <div class="check-circle">&#10003;</div>
       <h2>Tempahan Direkodkan!</h2>
@@ -448,17 +442,12 @@
 </div>
 
 <script>
-  // ==========================================
-  // KONFIGURASI SISTEM
-  // ==========================================
   const WHATSAPP_ADMIN = "60122445018";
-  // Masukkan URL Web App Google Apps Script anda di bawah:
-  const SCRIPT_URL = "MASUKKAN_URL_GOOGLE_APPS_SCRIPT_ANDA_DI_SINI"; 
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxW6wBF-BMdD9F81bu5bbeywgX5yjMpRo1BtiujPlQhWolXYaLE0JNx6UxVD-ubS7Q/exec";
 
   let compressedBase64 = "";
   let compressedFileName = "";
 
-  // 1. Kira Anggaran Harga Automatik
   function kiraAnggaran() {
     const servisSelect = document.getElementById("servis");
     const selectedOption = servisSelect.options[servisSelect.selectedIndex];
@@ -468,7 +457,6 @@
 
     let anggaran = 0;
     if (unitType === "kg") {
-      // Anggaran purata 5 helai baju = ~1kg, minimum 3kg
       const anggaranKg = Math.max(3, Math.ceil(helaian / 5));
       anggaran = anggaranKg * rate;
     } else {
@@ -480,10 +468,8 @@
     document.getElementById("sumHarga").textContent = "RM " + anggaran.toFixed(2);
   }
 
-  // Jalankan pengiraan awal
   kiraAnggaran();
 
-  // 2. Kompresi Gambar Parcel Menggunakan HTML5 Canvas
   function prosesGambar(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -500,7 +486,7 @@
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement("canvas");
-        const MAX_WIDTH = 1000; // Saiz optimum untuk paparan jelas & muat naik pantas
+        const MAX_WIDTH = 1000;
         let width = img.width;
         let height = img.height;
 
@@ -514,11 +500,9 @@
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, width, height);
 
-        // Tukar ke JPEG dengan kualiti 75%
         compressedBase64 = canvas.toDataURL("image/jpeg", 0.75);
         compressedFileName = "Parcel_" + Date.now() + ".jpg";
 
-        // Kira saiz anggaran KB
         const sizeKB = Math.round((compressedBase64.length * 3) / 4 / 1024);
         imagePreview.src = compressedBase64;
         compressionInfo.textContent = `Sedia dihantar (${width}x${height}px • ~${sizeKB} KB)`;
@@ -528,7 +512,6 @@
     reader.readAsDataURL(file);
   }
 
-  // 3. Hantar Data ke Google Apps Script & Jana Pautan WhatsApp
   document.getElementById("laundryForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
@@ -562,7 +545,6 @@
 
     let driveImageUrl = "(Gambar disimpan dalam Google Drive Dobi)";
 
-    // Hantar ke Google Apps Script jika URL telah dikonfigurasi
     if (SCRIPT_URL && SCRIPT_URL.startsWith("https://")) {
       try {
         const response = await fetch(SCRIPT_URL, {
@@ -578,7 +560,6 @@
       }
     }
 
-    // Jana Mesej WhatsApp Terperinci
     const waText = 
 `*TEMPAHAN DOBI BARU (${payload.orderId})*
 ----------------------------------
@@ -596,7 +577,6 @@
 
     const waUrl = `https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(waText)}`;
 
-    // Paparkan Skrin Pengesahan
     document.getElementById("laundryForm").style.display = "none";
     document.getElementById("successScreen").style.display = "block";
     document.getElementById("whatsappLink").href = waUrl;
@@ -609,7 +589,6 @@
       <p><strong>Anggaran Caj:</strong> ${payload.anggaranHarga}</p>
     `;
 
-    // Buka WhatsApp secara automatik (Safari/Chrome)
     window.location.href = waUrl;
   });
 

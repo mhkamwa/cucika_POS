@@ -346,18 +346,17 @@
 
       <div class="row">
         <div class="form-group">
-          <label for="blok">Blok Kondominium <span class="required">*</span></label>
-          <select id="blok" name="blok" required>
-            <option value="">-- Pilih Blok --</option>
-            <option value="Blok A">Blok A</option>
-            <option value="Blok B">Blok B</option>
-            <option value="Blok C">Blok C</option>
+          <label for="lokasi">Lokasi <span class="required">*</span></label>
+          <select id="lokasi" name="lokasi" required>
+            <option value="">-- Pilih Lokasi --</option>
+            <option value="Desaminium">Desaminium</option>
+            <option value="LP7">LP7</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="unit">No. Unit <span class="required">*</span></label>
-          <input type="text" id="unit" name="unit" placeholder="Contoh: A-12-04" required>
+          <label for="unit">Blok & No. Unit <span class="required">*</span></label>
+          <input type="text" id="unit" name="unit" placeholder="Contoh: Blok A-12-04" required>
         </div>
       </div>
 
@@ -450,9 +449,9 @@
 
 <script>
   // ==========================================
-  // KONFIGURASI SISTEM (TUKAR DI SINI)
+  // KONFIGURASI SISTEM
   // ==========================================
-  const WHATSAPP_ADMIN = "60183458687";
+  const WHATSAPP_ADMIN = "60122445018";
   // Masukkan URL Web App Google Apps Script anda di bawah:
   const SCRIPT_URL = "MASUKKAN_URL_GOOGLE_APPS_SCRIPT_ANDA_DI_SINI"; 
 
@@ -543,19 +542,22 @@
     submitBtn.textContent = "Menghantar Tempahan & Gambar...";
 
     const orderId = "DOB-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
+    const lokasiVal = document.getElementById("lokasi").value;
+    const unitVal = document.getElementById("unit").value.trim().toUpperCase();
+
     const payload = {
       orderId: orderId,
       nama: document.getElementById("nama").value.trim(),
       telefon: document.getElementById("telefon").value.trim(),
-      blok: document.getElementById("blok").value,
-      unit: document.getElementById("unit").value.trim().toUpperCase(),
+      lokasi: lokasiVal,
+      unit: unitVal,
       servis: document.getElementById("servis").value,
       helaian: document.getElementById("helaian").value,
       sesi: document.getElementById("sesi").value,
       nota: document.getElementById("nota").value.trim() || "-",
       anggaranHarga: document.getElementById("sumHarga").textContent,
       imageBase64: compressedBase64.split(",")[1],
-      fileName: `${orderId}_${document.getElementById("blok").value.replace(" ", "")}-${document.getElementById("unit").value.trim()}.jpg`
+      fileName: `${orderId}_${lokasiVal.replace(/\s+/g, "")}-${unitVal.replace(/\s+/g, "")}.jpg`
     };
 
     let driveImageUrl = "(Gambar disimpan dalam Google Drive Dobi)";
@@ -582,7 +584,7 @@
 ----------------------------------
 *Nama:* ${payload.nama}
 *No. Tel:* ${payload.telefon}
-*Alamat Pickup:* ${payload.blok}, Unit ${payload.unit}
+*Lokasi Pickup:* ${payload.lokasi}, Unit ${payload.unit}
 *Sesi Pickup:* ${payload.sesi}
 ----------------------------------
 *Servis:* ${payload.servis}
@@ -601,7 +603,7 @@
     document.getElementById("receiptDetails").innerHTML = `
       <p><strong>ID Tempahan:</strong> ${payload.orderId}</p>
       <p><strong>Pelanggan:</strong> ${payload.nama} (${payload.telefon})</p>
-      <p><strong>Lokasi:</strong> ${payload.blok}, Unit ${payload.unit}</p>
+      <p><strong>Lokasi:</strong> ${payload.lokasi}, Unit ${payload.unit}</p>
       <p><strong>Servis:</strong> ${payload.servis} (${payload.helaian} helai)</p>
       <p><strong>Sesi Pickup:</strong> ${payload.sesi}</p>
       <p><strong>Anggaran Caj:</strong> ${payload.anggaranHarga}</p>

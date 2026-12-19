@@ -1,455 +1,6 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Tempahan Dobi Kondominium — Cucika Laundry</title>
-  <style>
-    :root {
-      --primary: #0f172a;
-      --accent: #0284c7;
-      --accent-hover: #0369a1;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --muted: #64748b;
-      --success: #16a34a;
-      --whatsapp: #25D366;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 16px;
-      padding-bottom: 40px;
-    }
-
-    .container {
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    .header {
-      text-align: center;
-      padding: 20px 16px;
-      background: var(--primary);
-      color: #ffffff;
-      border-radius: 14px 14px 0 0;
-    }
-
-    .header h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .header p {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-top: 4px;
-    }
-
-    .card {
-      background: var(--card);
-      padding: 22px 20px;
-      border-radius: 0 0 14px 14px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      border: 1px solid var(--border);
-      border-top: none;
-    }
-
-    .section-title {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 700;
-      margin-top: 20px;
-      margin-bottom: 12px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-title:first-child {
-      margin-top: 0;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
-
-    .required {
-      color: #dc2626;
-    }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 16px;
-      color: var(--text);
-      background-color: #fff;
-      transition: border-color 0.2s;
-      -webkit-appearance: none;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
-    }
-
-    select {
-      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      background-size: 16px;
-      padding-right: 36px;
-    }
-
-    .upload-box {
-      border: 2px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 18px;
-      text-align: center;
-      background: #f8fafc;
-      cursor: pointer;
-      transition: all 0.2s;
-      position: relative;
-    }
-
-    .upload-box:hover {
-      border-color: var(--accent);
-      background: #f0f9ff;
-    }
-
-    .upload-box input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-      width: 100%;
-      height: 100%;
-    }
-
-    .upload-label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .upload-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    #previewContainer {
-      display: none;
-      margin-top: 12px;
-      text-align: center;
-    }
-
-    #imagePreview {
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      object-fit: cover;
-    }
-
-    .compression-badge {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.75rem;
-      background: #dcfce7;
-      color: #166534;
-      padding: 3px 10px;
-      border-radius: 99px;
-      font-weight: 600;
-    }
-
-    .summary-box {
-      background: #f1f5f9;
-      border-radius: 10px;
-      padding: 14px;
-      margin-top: 16px;
-      border: 1px solid var(--border);
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-    }
-
-    .summary-row.total {
-      border-top: 1px solid #cbd5e1;
-      padding-top: 8px;
-      margin-top: 8px;
-      margin-bottom: 0;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--primary);
-    }
-
-    .note-small {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .btn-submit {
-      width: 100%;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 14px;
-      font-size: 1rem;
-      font-weight: 700;
-      border-radius: 10px;
-      cursor: pointer;
-      margin-top: 18px;
-      transition: background 0.2s;
-    }
-
-    .btn-submit:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-submit:disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    #successScreen {
-      display: none;
-      text-align: center;
-      padding: 10px 0;
-    }
-
-    .check-circle {
-      width: 56px;
-      height: 56px;
-      background: #dcfce7;
-      color: var(--success);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      font-weight: bold;
-      margin: 0 auto 12px;
-    }
-
-    .receipt-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      text-align: left;
-      font-size: 0.86rem;
-      margin: 16px 0;
-    }
-
-    .receipt-card p {
-      margin-bottom: 6px;
-    }
-
-    .btn-whatsapp {
-      display: block;
-      width: 100%;
-      background: var(--whatsapp);
-      color: #fff;
-      text-decoration: none;
-      padding: 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin-bottom: 10px;
-    }
-
-    .btn-new {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 20px;
-    }
-  </style>
-</head>
-<body>
-
-<div class="container">
-  <div class="header">
-    <h1>CUCIKA HOME LAUNDRY</h1>
-    <p>Servis Pickup & Delivery Eksklusif Kondominium</p>
-  </div>
-
-  <div class="card">
-    <form id="laundryForm">
-      <div class="section-title">1. Maklumat Pelanggan & Lokasi</div>
-      
-      <div class="form-group">
-        <label for="nama">Nama Penuh <span class="required">*</span></label>
-        <input type="text" id="nama" name="nama" placeholder="Contoh: Ahmad Faizal" required>
-      </div>
-
-      <div class="form-group">
-        <label for="telefon">No. WhatsApp <span class="required">*</span></label>
-        <input type="tel" id="telefon" name="telefon" placeholder="Contoh: 0123456789" required>
-      </div>
-
-      <div class="row">
-        <div class="form-group">
-          <label for="lokasi">Lokasi <span class="required">*</span></label>
-          <select id="lokasi" name="lokasi" required>
-            <option value="">-- Pilih Lokasi --</option>
-            <option value="Desaminium">Desaminium</option>
-            <option value="LP7">LP7</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="unit">Blok & No. Unit <span class="required">*</span></label>
-          <input type="text" id="unit" name="unit" placeholder="Contoh: Blok A-12-04" required>
-        </div>
-      </div>
-
-      <div class="section-title">2. Butiran Cucian</div>
-
-      <div class="form-group">
-        <label for="servis">Jenis Servis <span class="required">*</span></label>
-        <select id="servis" name="servis" required onchange="kiraAnggaran()">
-          <option value="Wash, Dry & Fold (RM9/kg)" data-rate="9" data-unit="kg">Wash, Dry & Fold — RM9.00 / kg (Min 3kg)</option>
-          <option value="Ironing Sahaja (RM2/helai)" data-rate="2" data-unit="helai">Menggosok / Ironing — RM2.00 / helai</option>
-          <option value="Wash, Dry & Iron (RM3.50/helai)" data-rate="3.5" data-unit="helai">Cuci + Kering + Gosok — RM3.50 / helai</option>
-          <option value="Comforter / Toto (RM18/helai)" data-rate="18" data-unit="helai">Comforter / Toto / Langsir — RM18.00 / helai</option>
-        </select>
-      </div>
-
-      <div class="row">
-        <div class="form-group">
-          <label for="helaian">Jumlah Helaian Baju <span class="required">*</span></label>
-          <input type="number" id="helaian" name="helaian" min="1" value="10" required oninput="kiraAnggaran()">
-        </div>
-
-        <div class="form-group">
-          <label for="sesi">Sesi Pickup <span class="required">*</span></label>
-          <select id="sesi" name="sesi" required>
-            <option value="9:00 Pagi - 12:00 Tengah Hari">9:00 Pagi - 12:00 Tgh Hari</option>
-            <option value="2:00 Petang - 5:00 Petang">2:00 Petang - 5:00 Petang</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="section-title">3. Gambar Parcel / Beg Baju</div>
-
-      <div class="form-group">
-        <label>Muat Naik / Tangkap Gambar Beg Dobi <span class="required">*</span></label>
-        <div class="upload-box">
-          <input type="file" id="parcelPhoto" accept="image/*" capture="environment" required onchange="prosesGambar(event)">
-          <div class="upload-label">+ Ambil Gambar atau Pilih Fail</div>
-          <div class="upload-sub">Pastikan gambar menunjukkan beg baju dengan jelas</div>
-        </div>
-        <div id="previewContainer">
-          <img id="imagePreview" src="" alt="Pratonton Parcel">
-          <div><span id="compressionInfo" class="compression-badge">Memproses gambar...</span></div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="nota">Nota Tambahan (Pilihan)</label>
-        <textarea id="nota" name="nota" rows="2" placeholder="Contoh: Beg diletakkan di rak kasut luar pintu / Asingkan baju putih"></textarea>
-      </div>
-
-      <div class="summary-box">
-        <div class="summary-row">
-          <span>Jenis Servis:</span>
-          <span id="sumServis">Wash, Dry & Fold</span>
-        </div>
-        <div class="summary-row">
-          <span>Jumlah Helaian:</span>
-          <span id="sumHelai">10 helai</span>
-        </div>
-        <div class="summary-row total">
-          <span>Anggaran Caj Awal:</span>
-          <span id="sumHarga">RM 27.00</span>
-        </div>
-        <div class="note-small">*Harga muktamad akan disahkan selepas timbangan berat sebenar semasa pickup.</div>
-      </div>
-
-      <button type="submit" id="submitBtn" class="btn-submit">Hantar Tempahan Dobi</button>
-    </form>
-
-    <div id="successScreen">
-      <div class="check-circle">&#10003;</div>
-      <h2>Tempahan Direkodkan!</h2>
-      <p style="font-size: 0.88rem; color: var(--muted); margin-top: 4px;">Sila tekan butang WhatsApp di bawah untuk pengesahan pickup segera.</p>
-      
-      <div class="receipt-card" id="receiptDetails"></div>
-
-      <a id="whatsappLink" href="#" target="_blank" class="btn-whatsapp">
-        Hantar Butiran & Gambar ke WhatsApp
-      </a>
-      <button type="button" class="btn-new" onclick="resetBorang()">Buat Tempahan Baharu</button>
-    </div>
-  </div>
-
-  <div class="footer">
-    &copy; 2026 Anwars Studio. Hak Cipta Terpelihara.
-  </div>
-</div>
-
 <script>
-  // =========================================================
-  // KONFIGURASI SISTEM
-  // =========================================================
   const WHATSAPP_ADMIN = "60122445018";
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxW6wBF-BMdD9F81bu5bbeywgX5yjMpRo1BtiujPlQhWolXYaLE0JNx6UxVD-ubS7Q/exec";
-  
-  // Gantikan teks di bawah dengan link folder Cucika_Parcel_Photos dari Google Drive anda:
-  const DRIVE_FOLDER_URL = "MASUKKAN_LINK_FOLDER_GOOGLE_DRIVE_ANDA";
 
   let compressedBase64 = "";
 
@@ -491,7 +42,7 @@
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement("canvas");
-        const MAX_WIDTH = 1000;
+        const MAX_WIDTH = 900;
         let width = img.width;
         let height = img.height;
 
@@ -505,8 +56,7 @@
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, width, height);
 
-        compressedBase64 = canvas.toDataURL("image/jpeg", 0.75);
-
+        compressedBase64 = canvas.toDataURL("image/jpeg", 0.7);
         const sizeKB = Math.round((compressedBase64.length * 3) / 4 / 1024);
         imagePreview.src = compressedBase64;
         compressionInfo.textContent = `Sedia dihantar (${width}x${height}px • ~${sizeKB} KB)`;
@@ -526,7 +76,7 @@
 
     const submitBtn = document.getElementById("submitBtn");
     submitBtn.disabled = true;
-    submitBtn.textContent = "Menghantar Tempahan & Gambar...";
+    submitBtn.textContent = "Memuat naik gambar & menjana pautan...";
 
     const orderId = "DOB-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
     const lokasiVal = document.getElementById("lokasi").value;
@@ -548,19 +98,21 @@
       fileName: fileName
     };
 
+    let exactImageUrl = "Sila semak Google Sheets / Drive (" + fileName + ")";
+
     try {
-      await fetch(SCRIPT_URL, {
+      const response = await fetch(SCRIPT_URL, {
         method: "POST",
-        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
+      const result = await response.json();
+      if (result.status === "success" && result.imageUrl) {
+        exactImageUrl = result.imageUrl;
+      }
     } catch (err) {
-      console.warn("Ralat penghantaran:", err);
+      console.error("Ralat mendapatkan URL gambar:", err);
     }
-
-    const folderLinkDisplay = DRIVE_FOLDER_URL.startsWith("https://") 
-      ? DRIVE_FOLDER_URL 
-      : "(Semak folder Cucika_Parcel_Photos di Google Drive)";
 
     const waText = 
 `*TEMPAHAN DOBI BARU (${payload.orderId})*
@@ -575,8 +127,7 @@
 *Anggaran Caj:* ${payload.anggaranHarga}
 *Nota:* ${payload.nota}
 ----------------------------------
-*Nama Fail Gambar:* ${fileName}
-*Folder Gambar Drive:* ${folderLinkDisplay}`;
+*Gambar Parcel:* ${exactImageUrl}`;
 
     const waUrl = `https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(waText)}`;
 
@@ -589,7 +140,7 @@
       <p><strong>Lokasi:</strong> ${payload.lokasi}, Unit ${payload.unit}</p>
       <p><strong>Servis:</strong> ${payload.servis} (${payload.helaian} helai)</p>
       <p><strong>Sesi Pickup:</strong> ${payload.sesi}</p>
-      <p><strong>Anggaran Caj:</strong> ${payload.anggaranHarga}</p>
+      <p><strong>Gambar Parcel:</strong> <a href="${exactImageUrl}" target="_blank">Lihat Gambar</a></p>
     `;
 
     window.location.href = waUrl;
@@ -606,6 +157,3 @@
     document.getElementById("laundryForm").style.display = "block";
   }
 </script>
-
-</body>
-</html>
